@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Công cụ căn chỉnh đáp án MCH Moodle</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-decor">
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+    </div>
+
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo-area">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                </svg>
+                <h1>Công cụ căn chỉnh đáp án MCH Moodle</h1>
+            </div>
+            <p class="subtitle">Tối ưu hóa hiển thị câu hỏi Cloze trắc nghiệm hàng ngang trên Moodle Quiz</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Khu vực Input & Action -->
+            <section class="editor-section">
+                <div class="card card-input">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <svg class="icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                            </svg>
+                            <h2>HTML Nguồn (Moodle Quiz/Cloze)</h2>
+                        </div>
+                        <div class="header-actions">
+                            <button id="btn-load-sample" class="btn btn-secondary btn-sm" title="Nhập dữ liệu mẫu để thử nghiệm">
+                                Nhập dữ liệu mẫu
+                            </button>
+                            <button id="btn-clear" class="btn btn-danger btn-sm" title="Xóa toàn bộ nội dung">
+                                <svg class="icon-sm" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                </svg>
+                                Xóa nội dung
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <textarea id="txt-input" placeholder="Dán mã HTML của câu hỏi Cloze/Quiz Moodle vào đây..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Thanh công cụ chuyển đổi ở giữa -->
+                <div class="action-divider">
+                    <button id="btn-convert" class="btn btn-primary btn-lg">
+                        <span>Chuyển đổi MCH</span>
+                        <svg class="icon-md" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Khu vực Output -->
+                <div class="card card-output">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <svg class="icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <h2>HTML Đã Chuyển Đổi</h2>
+                        </div>
+                        <div class="header-actions">
+                            <button id="btn-copy" class="btn btn-success btn-sm" title="Copy mã nguồn đã chuyển đổi">
+                                <svg class="icon-sm" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                                </svg>
+                                Copy HTML
+                            </button>
+                            <button id="btn-download-html" class="btn btn-info btn-sm" title="Tải xuống tệp .html">
+                                Tải file .html
+                            </button>
+                            <button id="btn-download-txt" class="btn btn-info btn-sm" title="Tải xuống tệp .txt">
+                                Tải file .txt
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <textarea id="txt-output" readonly placeholder="Mã HTML đã được xử lý sẽ xuất hiện tại đây..."></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Khu vực Thống kê -->
+            <section id="stats-area" class="stats-section">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-label">Số câu MCH tìm thấy</span>
+                        <span id="stat-found" class="stat-val">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Số câu đã chuyển đổi</span>
+                        <span id="stat-converted" class="stat-val">0</span>
+                    </div>
+                    <div id="alert-no-mch" class="alert-box alert-warning hidden">
+                        <svg class="alert-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                        </svg>
+                        <div class="alert-content">
+                            <strong>Cảnh báo:</strong> Không tìm thấy bất kỳ câu Cloze MCH nào (ví dụ: {1:MCH:...} hoặc {:MCH:...}) trong mã nguồn của bạn.
+                        </div>
+                    </div>
+                    <div id="alert-success" class="alert-box alert-success hidden">
+                        <svg class="alert-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <div class="alert-content">
+                            <strong>Thành công:</strong> Đã chuyển đổi hoàn tất tất cả câu Cloze MCH sang định dạng chuẩn!
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Hướng dẫn sử dụng -->
+            <section class="guide-section">
+                <div class="card card-guide">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <svg class="icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                            </svg>
+                            <h2>Hướng dẫn sử dụng nhanh</h2>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="guide-steps">
+                            <div class="step-item">
+                                <div class="step-num">1</div>
+                                <div class="step-text">
+                                    <strong>Dán HTML:</strong> Copy toàn bộ mã nguồn HTML của Quiz từ Moodle hoặc công cụ soạn thảo, dán vào ô <em>"HTML Nguồn"</em> bên trên.
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-num">2</div>
+                                <div class="step-text">
+                                    <strong>Chuyển đổi:</strong> Nhấn nút <strong>"Chuyển đổi MCH"</strong>. Công cụ sẽ tự động tìm các câu MCH, chuẩn hóa khoảng trắng thừa giữa các phương án và bọc thẻ CSS.
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-num">3</div>
+                                <div class="step-text">
+                                    <strong>Sao chép / Tải về:</strong> Nhấn <strong>"Copy HTML"</strong> hoặc tải file về để lưu trữ, sau đó dán trực tiếp vào chế độ HTML (Source code view) trong phần soạn thảo câu hỏi của Moodle.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="guide-notes">
+                            <div class="note-box note-important">
+                                <strong>Lưu ý về Custom CSS:</strong> Công cụ này không tạo ra CSS. Để các câu hỏi được căn đều hàng ngang, bạn cần định nghĩa sẵn hai class `.gre-mch-block` và `.gre-mch-options` trong <strong>Custom CSS</strong> của giao diện Moodle (hoặc Custom CSS của khóa học).
+                            </div>
+                            <div class="note-box note-warning">
+                                <strong>Bộ nhớ đệm (Cache):</strong> Sau khi chỉnh sửa Custom CSS trong Moodle, hãy nhớ thực hiện <em>Purge caches</em> (Dọn sạch bộ nhớ đệm) của Moodle để CSS mới có hiệu lực hiển thị.
+                            </div>
+                            <div class="note-box note-danger">
+                                <strong>Cảnh báo TinyMCE:</strong> Tránh để trình soạn thảo HTML của Moodle (như TinyMCE hoặc Atto) tự động thêm thẻ xuống dòng (`<br>` hoặc `<p>`) ở bên trong dấu ngoặc nhọn `{...}` của câu hỏi Cloze, vì điều này sẽ gây lỗi không nhận diện được câu hỏi trên Moodle.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>&copy; 2026 - Công cụ căn chỉnh đáp án MCH Moodle. Xây dựng cho GitHub Pages.</p>
+        </footer>
+    </div>
+
+    <!-- Thông báo Toast -->
+    <div id="toast" class="toast hidden">Đã sao chép vào clipboard!</div>
+
+    <!-- Script xử lý -->
+    <script src="app.js"></script>
+</body>
+</html>
